@@ -36,7 +36,7 @@ export function Matching({ content, state, set }: { content: PubMatching; state:
     play('connect')
     setPick(null)
   }
-  const cls = 'flex min-h-16 w-full items-center gap-2 rounded-md border-2 p-2.5 text-left leading-snug transition-colors'
+  const cls = 'flex min-h-14 w-full items-center gap-2 rounded-md border-2 p-2 text-left leading-snug transition-colors'
   const Tag = ({ n }: { n: number }) => <span className={`num grid size-6 shrink-0 place-items-center rounded-full text-sm font-bold ${n ? 'bg-neon text-night' : 'border border-rail'}`}>{n || ''}</span>
   return (
     <div>
@@ -45,7 +45,7 @@ export function Matching({ content, state, set }: { content: PubMatching; state:
         <svg className="pointer-events-none absolute inset-0" width={size.w} height={size.h} aria-hidden>
           {lines.map((l) => <motion.path key={l.id + state[l.id]} d={l.d} fill="none" stroke="#3df58a" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35 }} />)}
         </svg>
-        <div className="grid auto-rows-fr gap-3">
+        <div className="grid content-between gap-2.5">
           {content.lefts.map((l, i) => (
             <button key={l.id} data-l={l.id} type="button" aria-pressed={pick === l.id} onClick={() => { setPick(pick === l.id ? null : l.id); play('select') }}
               className={`${cls} ${pick === l.id ? 'border-electric bg-electric text-night' : 'border-transparent bg-deck hover:border-electric'}`}>
@@ -53,7 +53,7 @@ export function Matching({ content, state, set }: { content: PubMatching; state:
             </button>
           ))}
         </div>
-        <div className="grid auto-rows-fr gap-3">
+        <div className="grid content-between gap-2.5">
           {content.rights.map((r) => (
             <button key={r} data-r type="button" onClick={() => link(r)}
               className={`${cls} ${owner(r) ? 'border-neon bg-navy' : pick ? 'border-electric bg-deck' : 'border-transparent bg-deck'}`}>

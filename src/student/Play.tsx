@@ -141,7 +141,7 @@ export function Play() {
     <main className="mx-auto max-w-5xl px-4 pb-28">
       <header className="flex items-center gap-3 py-3">
         <Btn className="px-3" onClick={() => nav('/arena')} aria-label="Kembali ke arena">Keluar</Btn>
-        <div className="min-w-0 flex-1"><h1 className="truncate text-lg">CP{run.checkpoint.no}: {run.game.title}</h1></div>
+        <div className="min-w-0 flex-1"><h1 className="line-clamp-2 text-base">CP{run.checkpoint.no}: {run.game.title}</h1></div>
         <Clock from={t0.current} />
         <SoundBtn />
       </header>

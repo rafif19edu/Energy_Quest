@@ -26,6 +26,7 @@
 
 @layer base {
   html { background: var(--color-night); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+  html, body { overflow-x: clip; }
   body { font-family: var(--font-sans); min-height: 100dvh; line-height: 1.5; }
   h1, h2, h3, .display { font-family: var(--font-display); line-height: 1.1; }
   h1 { font-stretch: 115%; font-weight: 750; }

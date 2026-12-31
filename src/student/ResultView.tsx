@@ -39,7 +39,7 @@ export function ResultView({ r, fresh, onNext }: { r: Result; fresh?: boolean; o
   const each = r.total ? r.max / r.total : 0
   const score = all ? r.score : items.slice(0, shown).filter((x) => x.correct).length * each
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-28 pt-6">
+    <main className="mx-auto max-w-2xl overflow-x-clip px-4 pb-28 pt-6">
       <p className="text-mute">CP{r.checkpoint_no}: {r.checkpoint_title}</p>
       <h1 className="text-2xl">{r.title}</h1>
       <div className="relative my-6 flex items-center justify-between gap-4">
@@ -55,7 +55,7 @@ export function ResultView({ r, fresh, onNext }: { r: Result; fresh?: boolean; o
         : <div className="divide-y divide-rail/60 border-y border-rail/60">
             {items.slice(0, shown).map((x) => <motion.div key={x.id} initial={fresh ? { x: -16, opacity: 0 } : false} animate={{ x: 0, opacity: 1 }}><ResultRow r={x} /></motion.div>)}
           </div>}
-      <div className="fixed inset-x-0 bottom-0 bg-night/95 p-4">
+      <div className="fixed inset-x-0 bottom-0 z-20 bg-night/95 p-4">
         <div className="mx-auto max-w-2xl">
           {!all ? <Btn big className="w-full" onClick={() => setShown(items.length)}>Langkau</Btn>
             : <Btn kind="go" big className="w-full" onClick={onNext}>{!fresh ? 'Kembali' : r.next_no ? `Teruskan ke CP${r.next_no}` : 'Lihat keputusan kumpulan'}</Btn>}

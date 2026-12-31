@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Versi | 1.4 |
+| Versi | 1.5 |
 | Tarikh | 31 Disember 2026 |
 | Disediakan oleh | Rafif |
 | Client | Seorang guru Sains Sukan, 3 kelas |
@@ -420,12 +420,12 @@ Semua teks antara muka dalam Bahasa Melayu. Nama modul dan jenis game kekal sepe
 | Bahagian | Pilihan |
 |---|---|
 | Frontend | React, TypeScript, Vite, React Router |
-| UI | Tailwind CSS, shadcn/ui |
+| UI | Tailwind CSS dengan komponen sendiri |
 | Animasi | Motion, SVG dan CSS |
 | Bunyi | Web Audio API. Bunyi dijana dalam kod, tanpa fail audio atau lesen |
 | Graf | Recharts |
 | QR | `qrcode.react` untuk jana, `jsqr` untuk scan |
-| Database, login guru, realtime, storan gambar | Supabase |
+| Database, login guru, realtime | Supabase. Gambar Spot the Error dikecilkan dan disimpan bersama kandungan game |
 | Logik server | Fungsi Postgres (RPC) dalam Supabase |
 | Hosting | Cloudflare Pages |
 

@@ -68,7 +68,7 @@ function ClassReport({ id }: { id: string }) {
             <div className="h-64"><ResponsiveContainer><BarChart data={cps} margin={{ top: 22, right: 4, left: -18, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke="#2a4680" strokeOpacity={0.6} /><XAxis dataKey="name" {...axis} /><YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} {...axis} axisLine={false} />
               <Tooltip {...tip} cursor={{ fill: '#122a58' }} formatter={(v, _n, x) => [`${v}% (${x.payload.n} hantaran)`, x.payload.title]} />
-              <Bar dataKey="purata" fill="#4aa8ff" radius={[4, 4, 0, 0]} maxBarSize={52}><LabelList dataKey="purata" position="top" fill="#f3f7ff" formatter={(v) => `${v}%`} /></Bar></BarChart></ResponsiveContainer></div>
+              <Bar dataKey="purata" isAnimationActive={false} fill="#4aa8ff" radius={[4, 4, 0, 0]} maxBarSize={52}><LabelList dataKey="purata" position="top" fill="#f3f7ff" formatter={(v) => `${v}%`} /></Bar></BarChart></ResponsiveContainer></div>
           </section>
           <section className="panel p-5">
             <h2 className="text-xl">Kemajuan antara sesi</h2><p className="mb-4 text-mute">Purata markah kelas (%)</p>
@@ -76,7 +76,7 @@ function ClassReport({ id }: { id: string }) {
               <div className="h-64"><ResponsiveContainer><LineChart data={trend} margin={{ top: 22, right: 16, left: -18, bottom: 0 }}>
                 <CartesianGrid vertical={false} stroke="#2a4680" strokeOpacity={0.6} /><XAxis dataKey="name" {...axis} padding={{ left: 20, right: 20 }} /><YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} {...axis} axisLine={false} />
                 <Tooltip {...tip} formatter={(v) => [`${v}%`, 'Purata']} labelFormatter={(l, x) => `${l}, ${x[0]?.payload.date ?? ''}`} />
-                <Line dataKey="purata" stroke="#4aa8ff" strokeWidth={2} dot={{ r: 5, fill: '#4aa8ff', stroke: '#0b1d3f', strokeWidth: 2 }} activeDot={{ r: 7 }} /></LineChart></ResponsiveContainer></div>)}
+                <Line dataKey="purata" isAnimationActive={false} stroke="#4aa8ff" strokeWidth={2} dot={{ r: 5, fill: '#4aa8ff', stroke: '#0b1d3f', strokeWidth: 2 }} activeDot={{ r: 7 }} /></LineChart></ResponsiveContainer></div>)}
           </section>
         </div>
         <section className="panel p-5">

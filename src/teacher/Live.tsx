@@ -7,7 +7,7 @@ import type { Live, LiveGroup } from '../lib/types.ts'
 import { fmtClock, fmtTime, pct, useLoad, useNow } from '../lib/util.ts'
 import { Sparks } from '../ui/Celebrate.tsx'
 import { Btn, Confirm, Loading, Notice, SoundBtn, toast } from '../ui/kit.tsx'
-import { Lane, LaneNo, routeOf } from '../ui/Track.tsx'
+import { Lane, LANE, LaneNo, routeOf, Runner } from '../ui/Track.tsx'
 
 const byRank = (a: LiveGroup, b: LiveGroup) => (a.rank ?? 99) - (b.rank ?? 99) || a.no - b.no
 export function LivePage() {
@@ -181,7 +181,7 @@ function Podium({ groups, name, onClose }: { groups: LiveGroup[]; name: string; 
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current!.showModal() }, [])
   const spots = [groups[1], groups[0], groups[2]]
-  const H = ['h-36', 'h-52', 'h-24']
+  const H = ['h-[24dvh]', 'h-[36dvh]', 'h-[15dvh]']
   return (
     <dialog ref={ref} onClose={onClose} aria-label="Keputusan akhir" className="m-0 h-dvh max-h-none w-screen max-w-none bg-night p-6 text-ink">
       <div className="mx-auto flex h-full max-w-4xl flex-col">
@@ -192,7 +192,7 @@ function Podium({ groups, name, onClose }: { groups: LiveGroup[]; name: string; 
               <div key={g.id} className="flex w-1/3 max-w-60 flex-col items-center">
                 <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: [0.9, 1.5, 0.3][i] }} className="relative mb-3 flex flex-col items-center text-center">
                   {i === 1 && <><div className="absolute left-1/2 top-10"><Sparks n={36} /></div></>}
-                  <LaneNo no={g.no} className="mb-2 size-14 text-4xl" /><p className="text-xl font-semibold">{g.name}</p><p className="num text-4xl font-extrabold">{g.score}</p><p className="text-mute">masa {fmtTime(g.duration)}</p>
+                  <Runner on={i === 1} color={LANE[g.no]} className={i === 1 ? 'size-28' : 'size-20'} /><LaneNo no={g.no} className="mb-2 size-12 text-3xl" /><p className="text-xl font-semibold">{g.name}</p><p className="num text-4xl font-extrabold">{g.score}</p><p className="text-mute">masa {fmtTime(g.duration)}</p>
                 </motion.div>
                 <motion.div initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: [0.7, 1.2, 0.1][i], duration: 0.5 }} style={{ transformOrigin: 'bottom' }} className={`grid w-full place-items-start justify-center rounded-t-md pt-3 ${H[i]} ${i === 1 ? 'bg-flare text-night' : 'bg-rail'}`}><span className="num text-6xl font-extrabold">{g.rank}</span></motion.div>
               </div>

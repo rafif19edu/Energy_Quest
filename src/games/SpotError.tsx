@@ -44,8 +44,8 @@ export function SpotError({ content, state, set, onLock }: { content: PubSpot; s
                 </span>
               </button>
               {locked && on && (
-                <motion.span initial={{ scale: 2.4, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: -8 }} transition={{ duration: 0.18 }}
-                  className={`display absolute -top-3 right-3 rounded-sm border-2 bg-night px-2 py-0.5 font-bold ${hit ? 'border-neon text-neon' : 'border-alarm text-alarm'}`}>
+                <motion.span initial={{ scale: 2.2, opacity: 0, rotate: -3 }} animate={{ scale: 1, opacity: 1, rotate: -3 }} transition={{ duration: 0.18 }}
+                  className={`display mb-3 ml-14 inline-block origin-left rounded-sm border-2 bg-night px-2 py-0.5 font-bold ${hit ? 'border-neon text-neon' : 'border-alarm text-alarm'}`}>
                   {hit ? 'Kesalahan dijumpai' : 'Kenyataan ini betul'}
                 </motion.span>
               )}

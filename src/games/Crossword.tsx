@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { play } from '../lib/sound.ts'
 import type { Answers, PubCrossword } from '../lib/types.ts'
 import { cellsOf } from './logic.ts'
@@ -45,6 +45,9 @@ export function Crossword({ content, state, set }: { content: PubCrossword; stat
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
   })
+  const grid = useRef<HTMLDivElement>(null)
+  // Pastikan petak aktif tidak terlindung oleh papan huruf.
+  useEffect(() => { grid.current?.querySelector('[data-aktif]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [cur, pos])
   const tap = (k: string) => {
     const here = byCell.get(k)!
     const same = cells[pos] === k
@@ -56,7 +59,7 @@ export function Crossword({ content, state, set }: { content: PubCrossword; stat
 
   return (
     <div className="gap-6 lg:flex lg:items-start">
-      <div className="overflow-x-auto pb-2">
+      <div ref={grid} className="overflow-x-auto pb-2">
         <div className="mx-auto grid w-max gap-[3px]" style={{ gridTemplateColumns: `repeat(${layout.cols}, clamp(26px, calc((100vw - 40px) / ${Math.max(layout.cols, 7)} - 3px), 38px))` }}>
           {Array.from({ length: layout.rows * layout.cols }, (_, i) => {
             const r = Math.floor(i / layout.cols), c = i % layout.cols, k = `${r},${c}`
@@ -64,8 +67,8 @@ export function Crossword({ content, state, set }: { content: PubCrossword; stat
             if (!own) return <span key={k} className="aspect-square" />
             const active = cells[pos] === k, inWord = cells.includes(k), done = own.some((x) => full(x))
             return (
-              <button key={k} type="button" onClick={() => tap(k)} aria-label={`Petak baris ${r + 1} lajur ${c + 1}${state[k] ? `, ${state[k]}` : ', kosong'}`}
-                className={`num relative grid aspect-square place-items-center rounded-[3px] text-xl font-bold ${active ? 'bg-neon text-night' : inWord ? 'bg-electric text-night' : done ? 'bg-ink text-night' : 'bg-[#cfdcf4] text-night'}`}>
+              <button key={k} type="button" data-aktif={active || undefined} onClick={() => tap(k)} aria-label={`Petak baris ${r + 1} lajur ${c + 1}${state[k] ? `, ${state[k]}` : ', kosong'}`}
+                className={`num relative grid aspect-square scroll-mb-96 scroll-mt-4 place-items-center lg:scroll-mb-4 rounded-[3px] text-xl font-bold ${active ? 'bg-neon text-night' : inWord ? 'bg-electric text-night' : done ? 'bg-ink text-night' : 'bg-[#cfdcf4] text-night'}`}>
                 {nums.has(k) && <span className="absolute left-0.5 top-0 text-[10px] font-semibold leading-tight">{nums.get(k)}</span>}
                 {state[k] ?? ''}
               </button>
@@ -73,8 +76,8 @@ export function Crossword({ content, state, set }: { content: PubCrossword; stat
           })}
         </div>
       </div>
-      <div className="flex-1">
-        <div className="sticky bottom-20 z-10 -mx-4 bg-night px-4 py-3 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
+      <div className="contents lg:block lg:flex-1">
+        <div className="sticky bottom-[69px] z-10 -mx-4 bg-night px-4 py-2 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
           <div className="mb-3 flex items-center gap-2 rounded-md bg-deck p-1.5">
             <button type="button" aria-label="Klu sebelumnya" className="grid size-11 shrink-0 place-items-center rounded bg-navy text-xl" onClick={() => go(cur - 1)}>‹</button>
             <p className="flex-1 text-center leading-snug" aria-live="polite"><b className="num">{entry.num} {entry.dir === 'across' ? 'melintang' : 'menurun'}</b> ({entry.len} huruf)<br />{clues[entry.id]}</p>

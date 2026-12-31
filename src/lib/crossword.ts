@@ -75,7 +75,7 @@ export function buildCrossword(input: Word[]): Layout {
   const words = input.map((w) => ({ id: w.id, word: cleanWord(w.answer) })).filter((w) => w.word)
   if (!words.length) return { rows: 0, cols: 0, entries: [] }
   let best: ReturnType<typeof attempt> | null = null
-  const cost = (a: ReturnType<typeof attempt>) => a.loose * 1000 + a.cols * 3 + a.rows + Math.max(0, a.cols - 12) * 20
+  const cost = (a: ReturnType<typeof attempt>) => a.loose * 1000 + a.rows * 3 + a.cols + Math.max(0, a.cols - 10) * 15
   for (let n = 0; n < 120; n++) {
     const order = n === 0 ? [...words].sort((a, b) => b.word.length - a.word.length) : [...words].sort(() => Math.random() - 0.5)
     const a = attempt(order)
