@@ -4,7 +4,7 @@ import { GameBoard } from '../games/GameBoard.tsx'
 import { countAnswered, toAnswers } from '../games/logic.ts'
 import { murid } from '../lib/api.ts'
 import { flush, isQueued, loadDraft, saveDraft, submit } from '../lib/offline.ts'
-import { play, startMusic, stopMusic, TEMPO } from '../lib/sound.ts'
+import { play, startMusic, stopMusic } from '../lib/sound.ts'
 import { TYPE_NAME, type Answers, type Home, type PubSpot, type Result, type Started } from '../lib/types.ts'
 import { fmtTime, useNow } from '../lib/util.ts'
 import { Btn, Confirm, Loading, Notice, Sample, SoundBtn, toast } from '../ui/kit.tsx'
@@ -57,10 +57,10 @@ export function Play() {
   const set = (a: Answers) => { touched.current = true; setState(a); saveDraft(run!.attempt_id, a) }
 
   // Muzik hanya semasa menjawab; berhenti pada keputusan, atau semasa menunggu internet.
-  const music = run && !result && !waiting ? run.game.type : null
+  const music = !!run && !result && !waiting
   useLayoutEffect(() => {
     if (!music) return
-    startMusic(TEMPO[music])
+    startMusic()
     return stopMusic
   }, [music])
 

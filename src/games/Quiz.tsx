@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
-import { play, setTempo, tempoFor } from '../lib/sound.ts'
+import { useState } from 'react'
+import { play } from '../lib/sound.ts'
 import type { Answers, PubQuiz } from '../lib/types.ts'
 import { Btn } from '../ui/kit.tsx'
 import { Runner } from '../ui/Track.tsx'
@@ -9,7 +9,6 @@ export function Quiz({ content, state, set }: { content: PubQuiz; state: Answers
   const qs = content.questions
   const [i, setI] = useState(() => Math.max(0, qs.findIndex((q) => !state[q.id])))
   const q = qs[i]
-  useEffect(() => setTempo(tempoFor(`${q.scenario ?? ''} ${q.q}`)), [q])
   return (
     <div className="mx-auto max-w-2xl">
       <nav className="mb-4 flex gap-1.5" aria-label="Senarai soalan">

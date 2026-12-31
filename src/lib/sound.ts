@@ -78,21 +78,13 @@ export function play(name: keyof typeof SOUNDS) {
 const LEVEL = 0.32 // lebih perlahan daripada bunyi butang, kerana 4 telefon bermain serentak
 const ROOT = [110, 87.31, 130.81, 98]
 const CHORD = [[220, 261.63, 329.63], [174.61, 220, 261.63], [261.63, 329.63, 392], [196, 246.94, 293.66]]
+const BPM = 126
 let want = false
-let bpm = 126
 let timer: ReturnType<typeof setInterval> | undefined
 let bus: GainNode | null = null
 let hissBuf: AudioBuffer | null = null
 
-export const TEMPO = { crossword: 126, matching: 132, quiz: 138, spoterror: 120 }
-// Tempo kuiz ikut situasi atlet: laju untuk usaha singkat, perlahan untuk usaha berpanjangan.
-export function tempoFor(text: string) {
-  if (/maraton|jarak jauh|berpanjangan|\bjam\b|5000|10 ?000|\bkm\b/i.test(text)) return 104
-  if (/pecut|lompat|lontar|angkat berat|\b(60|100) ?m(eter)?\b/i.test(text) && !/rehat/i.test(text)) return 160
-  return TEMPO.quiz
-}
-export const setTempo = (n: number) => { bpm = n }
-export function startMusic(n: number) { bpm = n; want = true; syncMusic() }
+export function startMusic() { want = true; syncMusic() }
 export function stopMusic() { want = false; syncMusic() }
 
 function note(f: number, t: number, len: number, vol: number, type: OscillatorType, to?: number) {
@@ -143,7 +135,7 @@ function syncMusic() {
     timer = setInterval(() => {
       if (document.hidden) return
       if (next < c.currentTime) next = c.currentTime + 0.05
-      while (next < c.currentTime + 0.3) { const q = 60 / bpm / 4; beat(step, next, q); next += q; step = (step + 1) % 64 }
+      while (next < c.currentTime + 0.3) { const q = 60 / BPM / 4; beat(step, next, q); next += q; step = (step + 1) % 64 }
     }, 90)
   } else if (!should && timer) {
     clearInterval(timer)
@@ -155,4 +147,4 @@ function syncMusic() {
   }
 }
 // Untuk ujian dalam browser sahaja.
-if (import.meta.env.DEV) Object.assign(window, { eqMusic: () => ({ playing: !!timer, bpm, bus, ctx }) })
+if (import.meta.env.DEV) Object.assign(window, { eqMusic: () => ({ playing: !!timer, bpm: BPM, bus, ctx }) })
