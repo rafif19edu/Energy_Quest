@@ -8,6 +8,7 @@ export function toggleSound() {
   on = !on
   localStorage.setItem('eq_bunyi', on ? 'hidup' : 'mati')
   subs.forEach((f) => f())
+  syncMusic()
   if (on) play('select')
 }
 export const onSoundChange = (f: () => void) => { subs.add(f); return () => { subs.delete(f) } }
@@ -15,7 +16,8 @@ export const onSoundChange = (f: () => void) => { subs.add(f); return () => { su
 // Browser hanya membenarkan bunyi selepas pengguna menekan skrin.
 const unlock = () => {
   ctx ??= new AudioContext()
-  if (ctx.state === 'suspended') void ctx.resume()
+  if (ctx.state !== 'running') void ctx.resume().then(syncMusic)
+  else syncMusic()
 }
 window.addEventListener('pointerdown', unlock)
 window.addEventListener('keydown', unlock)
@@ -71,3 +73,86 @@ export function play(name: keyof typeof SOUNDS) {
   if (!on || !ctx || ctx.state !== 'running') return
   SOUNDS[name]()
 }
+
+// --- Muzik "Arked Sukan" semasa menjawab -------------------------------------
+const LEVEL = 0.32 // lebih perlahan daripada bunyi butang, kerana 4 telefon bermain serentak
+const ROOT = [110, 87.31, 130.81, 98]
+const CHORD = [[220, 261.63, 329.63], [174.61, 220, 261.63], [261.63, 329.63, 392], [196, 246.94, 293.66]]
+let want = false
+let bpm = 126
+let timer: ReturnType<typeof setInterval> | undefined
+let bus: GainNode | null = null
+let hissBuf: AudioBuffer | null = null
+
+export const TEMPO = { crossword: 126, matching: 132, quiz: 138, spoterror: 120 }
+// Tempo kuiz ikut situasi atlet: laju untuk usaha singkat, perlahan untuk usaha berpanjangan.
+export function tempoFor(text: string) {
+  if (/maraton|jarak jauh|berpanjangan|\bjam\b|5000|10 ?000|\bkm\b/i.test(text)) return 104
+  if (/pecut|lompat|lontar|angkat berat|\b(60|100) ?m(eter)?\b/i.test(text) && !/rehat/i.test(text)) return 160
+  return TEMPO.quiz
+}
+export const setTempo = (n: number) => { bpm = n }
+export function startMusic(n: number) { bpm = n; want = true; syncMusic() }
+export function stopMusic() { want = false; syncMusic() }
+
+function note(f: number, t: number, len: number, vol: number, type: OscillatorType, to?: number) {
+  const o = ctx!.createOscillator(), g = ctx!.createGain()
+  o.type = type
+  o.frequency.setValueAtTime(f, t)
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + len)
+  g.gain.setValueAtTime(0.0001, t)
+  g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.012, len / 4))
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len)
+  o.connect(g).connect(bus!)
+  o.start(t)
+  o.stop(t + len + 0.02)
+}
+function hiss(t: number, len: number, vol: number, freq: number, type: BiquadFilterType) {
+  const s = ctx!.createBufferSource(), f = ctx!.createBiquadFilter(), g = ctx!.createGain()
+  s.buffer = hissBuf
+  f.type = type; f.frequency.value = freq
+  g.gain.setValueAtTime(vol, t)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len)
+  s.connect(f).connect(g).connect(bus!)
+  s.start(t, Math.random() * 0.4)
+  s.stop(t + len + 0.02)
+}
+function beat(i: number, t: number, q: number) {
+  const b = i % 16, k = (i >> 4) % 4
+  if (b % 4 === 0) { note(140, t, 0.16, 0.5, 'sine', 44); note(320, t, 0.04, 0.14, 'triangle', 160) }
+  if (b % 4 === 2) hiss(t, 0.035, 0.14, 8000, 'highpass')
+  if (b === 4 || b === 12) hiss(t, 0.12, 0.25, 1700, 'bandpass')
+  if (b % 2 === 0) note(ROOT[k] * (b % 4 === 2 ? 2 : 1), t, q * 1.5, 0.13, 'square')
+  note(CHORD[k][i % 3] * ([0, 1, 2, 1][(i >> 2) % 4] > 1 ? 4 : 2), t, q * 0.9, 0.045, 'square')
+}
+// Mula atau henti mengikut skrin, butang bunyi dan kebenaran browser.
+function syncMusic() {
+  const should = want && on && ctx?.state === 'running'
+  if (should && !timer) {
+    const c = ctx!
+    if (!hissBuf) {
+      hissBuf = c.createBuffer(1, c.sampleRate, c.sampleRate)
+      const d = hissBuf.getChannelData(0)
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+    }
+    bus = c.createGain()
+    bus.gain.setValueAtTime(0, c.currentTime)
+    bus.gain.linearRampToValueAtTime(LEVEL, c.currentTime + 0.6)
+    bus.connect(c.destination)
+    let step = 0, next = c.currentTime + 0.06
+    timer = setInterval(() => {
+      if (document.hidden) return
+      if (next < c.currentTime) next = c.currentTime + 0.05
+      while (next < c.currentTime + 0.3) { const q = 60 / bpm / 4; beat(step, next, q); next += q; step = (step + 1) % 64 }
+    }, 90)
+  } else if (!should && timer) {
+    clearInterval(timer)
+    timer = undefined
+    const g = bus!
+    g.gain.cancelScheduledValues(ctx!.currentTime)
+    g.gain.setTargetAtTime(0, ctx!.currentTime, 0.06)
+    setTimeout(() => g.disconnect(), 500)
+  }
+}
+// Untuk ujian dalam browser sahaja.
+if (import.meta.env.DEV) Object.assign(window, { eqMusic: () => ({ playing: !!timer, bpm, bus, ctx }) })

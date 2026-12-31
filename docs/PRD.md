@@ -269,7 +269,7 @@ Medan masa dalam PDF digantikan dengan rekod tempoh, kerana client memilih tiada
 | FR-93 | Checkpoint selesai memaparkan lencana dengan animasi dan bunyi kemenangan. Selepas 4 checkpoint, skrin tamat penuh dipaparkan. | P1 |
 | FR-94 | Live Dashboard menggerakkan pelari di trek, menukar kedudukan ranking dan memainkan bunyi untuk checkpoint selesai, perubahan tempat pertama dan permintaan bantuan. | P1 |
 | FR-95 | Apabila guru menamatkan sesi, Live Dashboard memaparkan podium dengan animasi dan bunyi kemenangan. | P1 |
-| FR-96 | Muzik latar **Arked Sukan** dimainkan semasa game dijawab. Tempo ikut situasi: laju untuk pecut dan perlahan untuk maraton. Muzik dijana dalam kod, dimainkan pada paras perlahan, dan berhenti pada skrin keputusan. | P1 |
+| FR-96 | Muzik latar **Arked Sukan** dimainkan semasa game dijawab. Tempo ikut situasi: laju untuk pecut dan perlahan untuk maraton, dikesan daripada kata kunci dalam situasi soalan. Muzik dijana dalam kod, dimainkan pada paras perlahan, dan berhenti pada skrin keputusan. | P1 |
 
 ---
 

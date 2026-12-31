@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { GameBoard } from '../games/GameBoard.tsx'
 import { countAnswered, toAnswers } from '../games/logic.ts'
 import { murid } from '../lib/api.ts'
 import { flush, isQueued, loadDraft, saveDraft, submit } from '../lib/offline.ts'
-import { play } from '../lib/sound.ts'
+import { play, startMusic, stopMusic, TEMPO } from '../lib/sound.ts'
 import { TYPE_NAME, type Answers, type Home, type PubSpot, type Result, type Started } from '../lib/types.ts'
 import { fmtTime, useNow } from '../lib/util.ts'
 import { Btn, Confirm, Loading, Notice, Sample, SoundBtn, toast } from '../ui/kit.tsx'
@@ -55,6 +55,14 @@ export function Play() {
 
   const answered = run ? countAnswered(run.game.type, run.content, state) : 0
   const set = (a: Answers) => { touched.current = true; setState(a); saveDraft(run!.attempt_id, a) }
+
+  // Muzik hanya semasa menjawab; berhenti pada keputusan, atau semasa menunggu internet.
+  const music = run && !result && !waiting ? run.game.type : null
+  useLayoutEffect(() => {
+    if (!music) return
+    startMusic(TEMPO[music])
+    return stopMusic
+  }, [music])
 
   // Status kepada dashboard guru: setiap 10 saat jika ada perubahan, jika tidak setiap 30 saat.
   const latest = useRef(answered)
