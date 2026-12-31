@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Versi | 1.5 |
+| Versi | 1.6 |
 | Tarikh | 31 Disember 2026 |
 | Disediakan oleh | Rafif |
 | Client | Seorang guru Sains Sukan, 3 kelas |
@@ -269,6 +269,7 @@ Medan masa dalam PDF digantikan dengan rekod tempoh, kerana client memilih tiada
 | FR-93 | Checkpoint selesai memaparkan lencana dengan animasi dan bunyi kemenangan. Selepas 4 checkpoint, skrin tamat penuh dipaparkan. | P1 |
 | FR-94 | Live Dashboard menggerakkan pelari di trek, menukar kedudukan ranking dan memainkan bunyi untuk checkpoint selesai, perubahan tempat pertama dan permintaan bantuan. | P1 |
 | FR-95 | Apabila guru menamatkan sesi, Live Dashboard memaparkan podium dengan animasi dan bunyi kemenangan. | P1 |
+| FR-96 | Muzik latar **Arked Sukan** dimainkan semasa game dijawab. Tempo ikut situasi: laju untuk pecut dan perlahan untuk maraton. Muzik dijana dalam kod, dimainkan pada paras perlahan, dan berhenti pada skrin keputusan. | P1 |
 
 ---
 
@@ -387,7 +388,7 @@ Peraturan:
 
 - Bunyi betul atau salah **hanya dimainkan selepas game dihantar**. Jawapan tidak ada pada telefon sebelum itu (BR-14). Pengecualian: Spot the Error, selepas pilihan kesalahan dikunci oleh server.
 - Jika guru memilih jawapan dipapar selepas sesi tamat, pendedahan hanya menunjukkan jumlah markah tanpa menandakan jawapan yang salah.
-- Setiap bunyi game kurang daripada 1 saat. Tiada muzik latar, kerana 4 telefon bermain serentak dalam satu kelas.
+- Setiap bunyi game kurang daripada 1 saat. Muzik latar hanya dimainkan semasa game dijawab (FR-96).
 - Animasi tidak boleh melambatkan jawapan. Input kekal aktif semasa animasi.
 - Masa animasi keputusan tidak dikira dalam masa game.
 - Setiap maklumat yang disampaikan melalui bunyi mesti ada paparan visual juga.
@@ -610,6 +611,7 @@ Pilihan pembetulan (jawapan betul ditebalkan):
 | AC-19 | Kedudukan kumpulan berubah semasa sesi | Baris ranking dan pelari bergerak, dan bunyi dimainkan sekali |
 | AC-20 | Kumpulan cuba memilih lebih banyak kenyataan daripada bilangan kesalahan | Pilihan tambahan tidak diterima |
 | AC-21 | Kumpulan refresh selepas menekan **Sahkan pilihan** | Pilihan kekal terkunci dan tidak boleh ditukar |
+| AC-22 | Kumpulan menekan butang bunyi semasa menjawab | Muzik berhenti serta-merta dan jawapan tidak terjejas |
 
 ---
 
@@ -638,7 +640,7 @@ Jika masa malam ini tidak cukup, fasa 1 hingga 5 sudah membolehkan satu sesi pen
 | 7 murid berkongsi satu telefon, dan hanya seorang dua yang menjawab | Tukar pemegang telefon di setiap checkpoint |
 | Guru tidak tahu murid mana yang lemah | Client menerima had ini (BR-10). Guru boleh menyoal ahli kumpulan secara lisan selepas checkpoint |
 | Kumpulan awal berkongsi jawapan dengan kumpulan lain | Tukar **Papar jawapan** kepada selepas sesi tamat |
-| Bunyi daripada 4 telefon mengganggu kelas | Bunyi pendek, tiada muzik latar, dan butang bunyi sentiasa kelihatan |
+| Muzik daripada 4 telefon bertindih dan mengganggu kelas | Muzik pada paras perlahan, dan butang bunyi ada di setiap skrin game. Uji dengan 4 telefon sebelum kelas |
 | Soalan dummy digunakan sebagai bahan sebenar | Papar label "Contoh" pada game dummy sehingga guru mengeditnya |
 | Sistem siap malam ini tetapi belum diuji di kelas | Cuba dahulu dengan 4 telefon sebelum sesi sebenar |
 
