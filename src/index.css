@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/saira/wdth.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #f3f7ff;
+  --color-mute: #a9bddf;
+  --color-night: #07142b;
+  --color-navy: #0b1d3f;
+  --color-deck: #122a58;
+  --color-rail: #2a4680;
+  --color-electric: #4aa8ff;
+  --color-neon: #3df58a;
+  --color-flare: #ff9a3d;
+  --color-alarm: #ff8080;
+  --color-lane1: #2a78e8;
+  --color-lane2: #b98e00;
+  --color-lane3: #c2408f;
+  --color-lane4: #1fb58f;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-display: 'Saira Variable', 'Arial Narrow', sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-night); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-sans); min-height: 100dvh; line-height: 1.5; }
+  h1, h2, h3, .display { font-family: var(--font-display); line-height: 1.1; }
+  h1 { font-stretch: 115%; font-weight: 750; }
+  h2 { font-stretch: 106%; font-weight: 650; }
+  h3 { font-weight: 600; }
+  button, [role='button'], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-neon); outline-offset: 2px; }
+  .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+  input, select, textarea { font: inherit; color: inherit; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-md border border-rail bg-night px-3 py-2.5 text-ink placeholder:text-mute/70; min-height: 44px; }
+  .panel { @apply rounded-lg bg-navy; }
+  /* Garisan lorong pada trek: elemen utama antara muka. */
+  .lane { background: var(--color-deck); border-top: 2px solid rgb(255 255 255 / 0.55); }
+  .lane:last-child { border-bottom: 2px solid rgb(255 255 255 / 0.55); }
+  table.data { @apply w-full border-collapse text-left; }
+  table.data th { @apply border-b border-rail px-3 py-2 font-medium text-mute; }
+  table.data td { @apply border-b border-rail/50 px-3 py-2.5; }
+}
+
+/* Pelari */
+.runner g { transform-box: view-box; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-play-state: paused; }
+.runner.on g { animation-play-state: running; }
+.runner .thigh { transform-origin: 28px 38px; animation-name: thigh; animation-duration: 0.56s; }
+.runner .shin { transform-origin: 28px 49px; animation-name: shin; animation-duration: 0.56s; }
+.runner .arm { transform-origin: 34px 23px; animation-name: arm; animation-duration: 0.56s; }
+.runner .back, .runner .back g { animation-delay: -0.28s; }
+.runner .body { animation-name: bob; animation-duration: 0.28s; }
+@keyframes thigh { 0%, 100% { transform: rotate(-58deg); } 50% { transform: rotate(38deg); } }
+@keyframes shin { 0%, 100% { transform: rotate(62deg); } 25% { transform: rotate(12deg); } 50% { transform: rotate(38deg); } 75% { transform: rotate(105deg); } }
+@keyframes arm { 0%, 100% { transform: rotate(48deg); } 50% { transform: rotate(-52deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes dash { to { background-position-x: -120px; } }
+@keyframes trail { 0% { opacity: 0.9; } 50% { opacity: 0.35; } 100% { opacity: 0.9; } }
+@keyframes roll { to { transform: rotate(-360deg); } }
+@keyframes bounce-ball { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+@keyframes blink3 { 50% { background-color: color-mix(in srgb, var(--color-flare) 55%, var(--color-deck)); } }
+.call-help { animation: blink3 0.7s ease-in-out 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .runner g { animation: none !important; }
+}
+
+@media print {
+  html, body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+  .panel { background: #fff; border: 1px solid #999; break-inside: avoid; }
+  .text-mute, .text-ink { color: #222 !important; }
+  .sheet { break-after: page; }
+  .sheet:last-child { break-after: auto; }
+}
