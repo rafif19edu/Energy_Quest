@@ -1,7 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_KEY as string | undefined
+// Supabase menamakan kunci ini VITE_SUPABASE_PUBLISHABLE_KEY dalam panduannya, jadi kedua-dua nama diterima.
+const key = (import.meta.env.VITE_SUPABASE_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) as string | undefined
 export const MODE: 'supabase' | 'demo' | 'unset' = url && key ? 'supabase' : import.meta.env.DEV ? 'demo' : 'unset'
 const sb: SupabaseClient | null = MODE === 'supabase' ? createClient(url!, key!) : null
 
