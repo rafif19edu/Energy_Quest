@@ -45,11 +45,14 @@ Mod demo tidak mempunyai password guru. Jangan gunakannya untuk data murid seben
 
 Jangan sekali-kali guna kunci `secret` atau `service_role` dalam website ini.
 
-### 2. Cloudflare Pages
+### 2. Cloudflare Workers
 
-1. Cipta projek Pages dan sambungkan repositori GitHub ini.
-2. Build command: `npm run build`. Output directory: `dist`.
-3. Tambah environment variables:
+1. Dalam **Workers & Pages**, cipta Worker bernama `energy-quest` dan sambungkan repositori GitHub ini. Nama ini mesti sama dengan `name` dalam `wrangler.jsonc`.
+2. Dalam **Settings > Build**, tetapkan:
+   - Production branch: `develop`
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+3. Di halaman yang sama, tambah **Build variables and secrets**. Jangan letak di Variables & Secrets biasa, kerana nilai itu tidak dibaca semasa website dibina.
    - `VITE_SUPABASE_URL`: Project URL
    - `VITE_SUPABASE_KEY`: kunci publishable atau anon
 4. Deploy. Jika nilai ini diubah kemudian, deploy semula.

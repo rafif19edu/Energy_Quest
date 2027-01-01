@@ -428,7 +428,7 @@ Semua teks antara muka dalam Bahasa Melayu. Nama modul dan jenis game kekal sepe
 | QR | `qrcode.react` untuk jana, `jsqr` untuk scan |
 | Database, login guru, realtime | Supabase. Gambar Spot the Error dikecilkan dan disimpan bersama kandungan game |
 | Logik server | Fungsi Postgres (RPC) dalam Supabase |
-| Hosting | Cloudflare Pages |
+| Hosting | Cloudflare Workers (aset statik) |
 
 Logik server menggunakan fungsi Postgres, bukan Edge Functions, supaya semua logik berada dalam satu fail SQL dan lebih mudah dipasang. Login kumpulan menggunakan token sendiri, jadi had anonymous sign-in Supabase tidak terlibat.
 

@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: hos website statik dalam folder dist.
+  "name": "energy-quest",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // Alamat seperti /guru dan /cp/KOD mesti membuka index.html.
+    "not_found_handling": "single-page-application"
+  }
+}
